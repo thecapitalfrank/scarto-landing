@@ -1,0 +1,520 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const WA = 'https://wa.me/529994890650?text=Hola%2C%20tengo%20un%20Airbnb%20en%20M%C3%A9rida%20y%20necesito%20apoyo%20con%20el%20mantenimiento';
+
+const escenarios = [
+  {
+    hora: '9:47 PM',
+    problema: 'Tu huésped te escribe que hay una fuga bajo el fregadero.',
+    solucion: 'Nos escribes por WhatsApp. Técnico asignado para el día siguiente a primera hora.',
+  },
+  {
+    hora: 'Viernes 6 PM',
+    problema: 'El minisplit no enfría. Check-in mañana a las 2 PM.',
+    solucion: 'Limpieza de emergencia mismo día. Técnico llega antes de las 9 PM.',
+  },
+  {
+    hora: 'Lunes 8 AM',
+    problema: 'El WC corre constantemente. El huésped lo mencionó en el checkout.',
+    solucion: 'Cambio de válvula programado para ese mismo día. Precio fijo: $1,100 MXN.',
+  },
+];
+
+const serviciosAirbnb = [
+  { icon: '🔧', nombre: 'Plomería urgente', items: ['Fugas', 'Destapes', 'WC', 'Llaves y mezcladoras'] },
+  { icon: '❄️', nombre: 'Clima y ventilación', items: ['Limpieza de minisplit', 'Filtros de A/C', 'Extractores'] },
+  { icon: '⚡', nombre: 'Electricidad', items: ['Contactos', 'Apagadores', 'Lámparas', 'Focos LED'] },
+  { icon: '🪛', nombre: 'Handyman', items: ['Muebles dañados', 'Puertas', 'Repisas', 'Sellos'] },
+  { icon: '🧽', nombre: 'Limpieza técnica', items: ['Tinaco', 'Cisterna', 'Campana', 'Drenajes'] },
+  { icon: '🔑', nombre: 'Preventivo recurrente', items: ['Revisión periódica', 'Check entre huéspedes', 'Reporte fotográfico'] },
+];
+
+const flujo = [
+  { n: '01', titulo: 'Nos escribes desde donde estés', desc: 'WhatsApp funciona igual desde CDMX, Monterrey o Miami. Cuéntanos el problema y la dirección.' },
+  { n: '02', titulo: 'Cotización inmediata con precio fijo', desc: 'Sin "te mando el presupuesto mañana". El precio lo ves antes de confirmar. Sin sorpresas.' },
+  { n: '03', titulo: 'Técnico verificado en tu propiedad', desc: 'Coordinamos el acceso con tu huésped o tu persona de confianza en Mérida.' },
+  { n: '04', titulo: 'Fotos del antes y después', desc: 'Recibes evidencia fotográfica del trabajo terminado. Sin necesidad de ir a verificar.' },
+];
+
+const garantias = [
+  { titulo: 'Precio fijo publicado', desc: 'El primer operador en Mérida con precios visibles. Lo que cotizamos es lo que cobras.' },
+  { titulo: 'Técnicos verificados', desc: 'Antecedentes revisados, evaluación técnica, uniforme identificado. Sabes quién entra a tu propiedad.' },
+  { titulo: 'Evidencia fotográfica', desc: 'Fotos antes y después en cada servicio. Tu archivo de mantenimiento siempre actualizado.' },
+  { titulo: 'Comunicación directa', desc: 'Sin intermediarios. Nosotros coordinamos con quien tú nos indiques en Mérida.' },
+  { titulo: 'Disponible Lun–Dom', desc: 'De 7 AM a 9 PM todos los días. Los imprevistos no tienen horario.' },
+  { titulo: 'ISSA y REPSE certificados', desc: 'Operamos bajo estándares internacionales. Empresa formal, factura disponible.' },
+];
+---
+
+<Base
+  title="Mantenimiento para tu Airbnb en Mérida | Scarto — Técnicos verificados, precio fijo"
+  description="¿Tienes un Airbnb en Mérida y vives en otra ciudad? Scarto resuelve emergencias y mantenimiento de tu propiedad. Técnicos verificados, precio fijo, evidencia fotográfica. Solicita por WhatsApp."
+  canonical="https://scarto.com.mx/airbnb-merida"
+>
+
+  <!-- Schema específico para este nicho -->
+  <script type="application/ld+json" slot="head">
+    {JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Mantenimiento para Airbnb en Mérida",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "Scarto",
+        "telephone": "+529994890650",
+        "url": "https://scarto.com.mx"
+      },
+      "areaServed": { "@type": "City", "name": "Mérida, Yucatán" },
+      "description": "Servicio de mantenimiento técnico del hogar para propietarios de Airbnb en Mérida, Yucatán. Atención remota, precio fijo, técnicos verificados.",
+      "url": "https://scarto.com.mx/airbnb-merida"
+    })}
+  </script>
+
+  <Nav currentPath="/airbnb-merida" />
+
+  <!-- ── HERO ── -->
+  <section class="ab-hero">
+    <div class="ab-hero__bg"></div>
+    <div class="container ab-hero__inner">
+      <div class="ab-hero__content">
+        <div class="ab-tag fade-up">🏠 Para propietarios de Airbnb en Mérida</div>
+        <h1 class="fade-up-2">
+          Tu Airbnb en Mérida<br/>
+          siempre listo —<br/>
+          <em>aunque tú estés en otra ciudad.</em>
+        </h1>
+        <p class="fade-up-3">
+          Huésped con incidencia. Tú en CDMX. Siguiente check-in mañana.<br/>
+          Scarto lo resuelve. Técnico verificado, precio fijo, fotos del resultado.
+        </p>
+        <div class="ab-hero__actions fade-up-4">
+          <a href={WA} class="btn-wa btn-lg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            Hablar con Scarto ahora
+          </a>
+        </div>
+        <div class="ab-hero__trust fade-up-4">
+          <span>✓ Respuesta en &lt; 2 horas</span>
+          <span>✓ Precio fijo visible</span>
+          <span>✓ Fotos antes y después</span>
+          <span>✓ Lun–Dom 7am–9pm</span>
+        </div>
+      </div>
+
+      <div class="ab-hero__visual">
+        <div class="chat-bubble chat-bubble--in">
+          <p>El minisplit no enfría 😰 el check-in es mañana</p>
+          <span>Huésped · 9:47 PM</span>
+        </div>
+        <div class="chat-bubble chat-bubble--out">
+          <p>Entendido. Te enviamos un técnico mañana a las 8 AM. Precio fijo: <strong>$1,100 MXN</strong>. ¿Confirmamos?</p>
+          <span>Scarto · 9:49 PM</span>
+        </div>
+        <div class="chat-bubble chat-bubble--in">
+          <p>Sí, perfecto 🙏</p>
+          <span>Tú · 9:49 PM</span>
+        </div>
+        <div class="chat-status">
+          <div class="status-dot"></div>
+          <span>Técnico asignado — llega mañana 8 AM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ESCENARIOS ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <h2>Los imprevistos que ya no te van a quitar el sueño</h2>
+        <p>Scarto opera como tu equipo de mantenimiento en Mérida.</p>
+      </div>
+      <div class="escenarios">
+        {escenarios.map((e) => (
+          <div class="escenario">
+            <div class="escenario__hora">{e.hora}</div>
+            <div class="escenario__problema">
+              <span class="label-problema">El problema</span>
+              <p>{e.problema}</p>
+            </div>
+            <div class="escenario__arrow">→</div>
+            <div class="escenario__solucion">
+              <span class="label-solucion">Con Scarto</span>
+              <p>{e.solucion}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FLUJO ── -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <h2>Cómo funciona desde cualquier ciudad</h2>
+        <p>Todo por WhatsApp. Sin que tengas que viajar a Mérida.</p>
+      </div>
+      <div class="flujo">
+        {flujo.map((f) => (
+          <div class="flujo__paso">
+            <div class="flujo__n">{f.n}</div>
+            <h3>{f.titulo}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICIOS ── -->
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <h2>Todo lo que necesita tu propiedad</h2>
+        <p>68 servicios con precio fijo. Del destape urgente al mantenimiento preventivo.</p>
+      </div>
+      <div class="ab-servicios">
+        {serviciosAirbnb.map((s) => (
+          <div class="ab-servicio">
+            <span class="ab-servicio__icon">{s.icon}</span>
+            <h3>{s.nombre}</h3>
+            <ul>
+              {s.items.map(i => <li>{i}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GARANTÍAS ── -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section__header section__header--light">
+        <h2>Por qué propietarios remotos eligen Scarto</h2>
+        <p>Operamos pensando en ti, que no estás aquí para verificar.</p>
+      </div>
+      <div class="garantias">
+        {garantias.map((g) => (
+          <div class="garantia">
+            <h3>{g.titulo}</h3>
+            <p>{g.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ── -->
+  <section class="section ab-cta">
+    <div class="container ab-cta__inner">
+      <div class="ab-cta__text">
+        <h2>¿Listo para tener un equipo de mantenimiento en Mérida?</h2>
+        <p>Escríbenos hoy. Cuéntanos cuántas propiedades tienes y en qué colonia están. Te explicamos cómo operamos.</p>
+      </div>
+      <div class="ab-cta__actions">
+        <a href={WA} class="btn-wa btn-lg" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          Escribir a Scarto por WhatsApp
+        </a>
+        <p>merida@scarto.com.mx · +52 999 489 0650</p>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+/* ── HERO ── */
+.ab-hero {
+  position: relative;
+  padding: 80px 0 96px;
+  overflow: hidden;
+}
+.ab-hero__bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0d2018 0%, #1a3c2a 60%, #2d6a4f 100%);
+}
+.ab-hero__bg::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.1) 0%, transparent 60%);
+}
+.ab-hero__inner {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.ab-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.12);
+  color: var(--green-200);
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,.15);
+  margin-bottom: 20px;
+}
+.ab-hero__content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.ab-hero__content h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.ab-hero__content p {
+  font-size: 1.05rem;
+  color: var(--green-200);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+.ab-hero__actions { margin-bottom: 24px; }
+.ab-hero__trust {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  font-size: .8rem;
+  color: rgba(183,228,199,.8);
+}
+
+/* Chat visual */
+.ab-hero__visual {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+.chat-bubble--in {
+  background: rgba(255,255,255,.95);
+  color: var(--text);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.chat-bubble--out {
+  background: var(--green-700);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.chat-bubble p { margin-bottom: 4px; }
+.chat-bubble span { font-size: .72rem; opacity: .6; }
+.chat-status {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: .82rem;
+  color: var(--green-200);
+  align-self: center;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #25d366;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(37,211,102,.2); }
+  50% { box-shadow: 0 0 0 5px rgba(37,211,102,.1); }
+}
+
+/* ── SECTIONS ── */
+.section { padding: 80px 0; }
+.section--alt { background: var(--green-50); }
+.section--dark {
+  background: var(--green-900);
+}
+.section__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 56px;
+}
+.section__header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--green-900);
+  margin-bottom: 12px;
+}
+.section__header p { color: var(--muted); font-size: 1rem; }
+.section__header--light h2 { color: #fff; }
+.section__header--light p { color: var(--green-200); }
+
+/* ── ESCENARIOS ── */
+.escenarios { display: flex; flex-direction: column; gap: 20px; }
+.escenario {
+  display: grid;
+  grid-template-columns: 120px 1fr 40px 1fr;
+  gap: 24px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+}
+.escenario__hora {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--green-800);
+  font-style: italic;
+}
+.label-problema, .label-solucion {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.label-problema { color: #e05c3a; }
+.label-solucion { color: var(--green-600); }
+.escenario__problema p, .escenario__solucion p {
+  font-size: .9rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.escenario__arrow {
+  font-size: 1.5rem;
+  color: var(--border);
+  text-align: center;
+}
+
+/* ── FLUJO ── */
+.flujo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.flujo__paso { text-align: center; }
+.flujo__n {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--green-800);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.flujo__paso h3 {
+  font-size: .95rem; font-weight: 600;
+  color: var(--green-900); margin-bottom: 8px;
+}
+.flujo__paso p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── SERVICIOS ── */
+.ab-servicios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.ab-servicio {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color .2s, transform .2s;
+}
+.ab-servicio:hover {
+  border-color: var(--green-400);
+  transform: translateY(-3px);
+}
+.ab-servicio__icon { font-size: 1.8rem; display: block; margin-bottom: 12px; }
+.ab-servicio h3 {
+  font-size: .95rem; font-weight: 600;
+  color: var(--green-900); margin-bottom: 10px;
+}
+.ab-servicio ul { list-style: none; }
+.ab-servicio li {
+  font-size: .83rem; color: var(--muted);
+  padding: 3px 0 3px 14px;
+  position: relative;
+}
+.ab-servicio li::before {
+  content: '·';
+  position: absolute; left: 4px;
+  color: var(--green-400);
+  font-weight: 700;
+}
+
+/* ── GARANTÍAS ── */
+.garantias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.garantia {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: background .2s;
+}
+.garantia:hover { background: rgba(255,255,255,.1); }
+.garantia h3 {
+  font-size: .95rem; font-weight: 600;
+  color: var(--gold-light); margin-bottom: 8px;
+}
+.garantia p { font-size: .85rem; color: var(--green-200); line-height: 1.6; }
+
+/* ── CTA ── */
+.ab-cta { background: var(--green-50); }
+.ab-cta__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.ab-cta__text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: var(--green-900); margin-bottom: 12px;
+}
+.ab-cta__text p { color: var(--muted); font-size: .95rem; line-height: 1.7; }
+.ab-cta__actions {
+  display: flex; flex-direction: column;
+  align-items: flex-start; gap: 12px;
+}
+.ab-cta__actions p { font-size: .82rem; color: var(--muted); }
+.btn-lg { font-size: 1rem; padding: 16px 32px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .ab-servicios { grid-template-columns: repeat(2, 1fr); }
+  .garantias { grid-template-columns: repeat(2, 1fr); }
+  .escenario { grid-template-columns: 100px 1fr 30px 1fr; gap: 16px; }
+}
+@media (max-width: 768px) {
+  .ab-hero__inner { grid-template-columns: 1fr; }
+  .ab-hero__visual { display: none; }
+  .flujo { grid-template-columns: 1fr 1fr; }
+  .escenario { grid-template-columns: 1fr; gap: 12px; }
+  .escenario__arrow { display: none; }
+  .ab-servicios { grid-template-columns: 1fr 1fr; }
+  .garantias { grid-template-columns: 1fr; }
+  .ab-cta__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .flujo { grid-template-columns: 1fr; }
+  .ab-servicios { grid-template-columns: 1fr; }
+}
+</style>

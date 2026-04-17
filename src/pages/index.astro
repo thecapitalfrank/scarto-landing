@@ -1,0 +1,543 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const WA = 'https://wa.me/529994890650?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20de%20Scarto';
+const WA_AIRBNB = 'https://wa.me/529994890650?text=Hola%2C%20tengo%20un%20Airbnb%20en%20M%C3%A9rida%20y%20necesito%20mantenimiento';
+
+const servicios = [
+  {
+    icon: '🔧',
+    nombre: 'Plomería',
+    desc: 'Destapes, fugas, cambio de llaves, WC, lavabos y más.',
+    desde: 850,
+    ejemplos: ['Destape de lavabo', 'Reparación de fuga', 'Cambio de WC'],
+  },
+  {
+    icon: '⚡',
+    nombre: 'Electricidad',
+    desc: 'Contactos, apagadores, lámparas, ventiladores y tableros.',
+    desde: 550,
+    ejemplos: ['Cambio de contacto', 'Instalación de lámpara', 'Revisión de tablero'],
+  },
+  {
+    icon: '❄️',
+    nombre: 'HVAC / Aire',
+    desc: 'Limpieza y mantenimiento de minisplits, extractores y campanas.',
+    desde: 750,
+    ejemplos: ['Limpieza de minisplit', 'Limpieza de filtros', 'Ajuste de drenaje'],
+  },
+  {
+    icon: '🪛',
+    nombre: 'Handyman',
+    desc: 'Armado de muebles, instalación de repisas, espejos, cortineros y más.',
+    desde: 650,
+    ejemplos: ['Armado de muebles', 'Instalación de TV', 'Ajuste de puertas'],
+  },
+  {
+    icon: '🧽',
+    nombre: 'Limpieza Técnica',
+    desc: 'Tinaco, cisterna, campana de cocina, drenajes y azotea.',
+    desde: 850,
+    ejemplos: ['Limpieza de tinaco', 'Limpieza de cisterna', 'Desengrase de campana'],
+  },
+];
+
+const pasos = [
+  { n: '01', titulo: 'Escríbenos por WhatsApp', desc: 'Cuéntanos qué necesitas. Nuestro asistente te cotiza en segundos con precio fijo.' },
+  { n: '02', titulo: 'Confirma tu servicio', desc: 'Elige fecha y hora. Sin sorpresas — el precio que ves es el que pagas.' },
+  { n: '03', titulo: 'Técnico verificado en tu puerta', desc: 'Asignamos al especialista más cercano. Te notificamos cuando va en camino.' },
+  { n: '04', titulo: 'Trabajo terminado con evidencia', desc: 'Fotos antes y después. Garantía de satisfacción en cada servicio.' },
+];
+
+const razones = [
+  { icon: '💰', titulo: 'Precio fijo', desc: 'Sin cotizaciones ambiguas. Sabes exactamente cuánto pagas antes de confirmar.' },
+  { icon: '✅', titulo: 'Técnicos verificados', desc: 'Todos nuestros operadores pasan verificación de antecedentes y evaluación técnica.' },
+  { icon: '⚡', titulo: 'Respuesta rápida', desc: 'Técnico asignado en menos de 2 horas. Servicio mismo día disponible.' },
+  { icon: '📸', titulo: 'Evidencia fotográfica', desc: 'Fotos del antes y después en cada servicio. Transparencia total.' },
+  { icon: '🏆', titulo: 'Certificados ISSA y REPSE', desc: 'Operamos bajo estándares internacionales de limpieza y seguridad laboral.' },
+  { icon: '📱', titulo: 'Todo por WhatsApp', desc: 'Sin apps extra. Solicita, confirma y da seguimiento desde tu celular.' },
+];
+---
+
+<Base
+  title="Scarto — Servicios Técnicos del Hogar en Mérida, Yucatán | Precio Fijo"
+  description="Plomería, electricidad, HVAC, handyman y limpieza técnica en Mérida. Técnicos verificados, precio fijo, respuesta en menos de 2 horas. Solicita por WhatsApp."
+>
+  <Nav currentPath="/" />
+
+  <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="hero__tag fade-up">📍 Mérida, Yucatán</div>
+        <h1 class="fade-up-2">
+          Servicios técnicos del hogar.<br/>
+          <em>Precio fijo. Técnicos verificados.</em>
+        </h1>
+        <p class="fade-up-3">
+          Plomería, electricidad, HVAC, handyman y limpieza técnica en Mérida.
+          Solicita por WhatsApp — cotización inmediata, sin sorpresas.
+        </p>
+        <div class="hero__actions fade-up-4">
+          <a href={WA} class="btn-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            Solicitar servicio ahora
+          </a>
+          <a href="/airbnb-merida" class="btn-primary">
+            ¿Tienes un Airbnb? →
+          </a>
+        </div>
+        <div class="hero__trust fade-up-4">
+          <span>✓ Sin costo de diagnóstico</span>
+          <span>✓ Garantía de satisfacción</span>
+          <span>✓ Lun–Dom 7am–9pm</span>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__card hero__card--main">
+          <div class="hero__card-icon">🔧</div>
+          <div>
+            <strong>Destape de lavabo</strong>
+            <span>Precio fijo</span>
+          </div>
+          <div class="hero__price">$950 MXN</div>
+        </div>
+        <div class="hero__card hero__card--status">
+          <div class="status-dot"></div>
+          <span>Técnico asignado — <strong>en camino</strong></span>
+        </div>
+        <div class="hero__card hero__card--time">
+          <span class="time-icon">⚡</span>
+          <div>
+            <strong>Respuesta</strong>
+            <span>en &lt; 2 horas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CÓMO FUNCIONA ───────────────────────────────────────────────────── -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section__header">
+        <h2>Así de simple</h2>
+        <p>Todo desde WhatsApp. Sin apps, sin registros, sin complicaciones.</p>
+      </div>
+      <div class="pasos">
+        {pasos.map((p) => (
+          <div class="paso">
+            <div class="paso__n">{p.n}</div>
+            <h3>{p.titulo}</h3>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICIOS ───────────────────────────────────────────────────────── -->
+  <section class="section section--alt" id="servicios">
+    <div class="container">
+      <div class="section__header">
+        <h2>Catálogo de servicios</h2>
+        <p>68 servicios con precio fijo en 5 categorías especializadas.</p>
+      </div>
+      <div class="servicios-grid">
+        {servicios.map((s) => (
+          <div class="servicio-card">
+            <div class="servicio-card__top">
+              <span class="servicio-icon">{s.icon}</span>
+              <div>
+                <h3>{s.nombre}</h3>
+                <p>{s.desc}</p>
+              </div>
+            </div>
+            <ul class="servicio-ejemplos">
+              {s.ejemplos.map(e => <li>{e}</li>)}
+            </ul>
+            <div class="servicio-card__footer">
+              <span class="desde">Desde <strong>${s.desde.toLocaleString('es-MX')} MXN</strong></span>
+              <a href={WA} class="btn-wa btn-sm" target="_blank" rel="noopener">
+                Cotizar →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── POR QUÉ SCARTO ──────────────────────────────────────────────────── -->
+  <section class="section" id="precios">
+    <div class="container">
+      <div class="section__header">
+        <h2>¿Por qué Scarto?</h2>
+        <p>El modelo que pone orden en un mercado sin transparencia.</p>
+      </div>
+      <div class="razones-grid">
+        {razones.map((r) => (
+          <div class="razon">
+            <span class="razon__icon">{r.icon}</span>
+            <h3>{r.titulo}</h3>
+            <p>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── AIRBNB BANNER ───────────────────────────────────────────────────── -->
+  <section class="airbnb-banner">
+    <div class="container airbnb-banner__inner">
+      <div>
+        <h2>¿Tienes un Airbnb en Mérida?</h2>
+        <p>Operamos el mantenimiento de tu propiedad aunque tú estés en otra ciudad. Sin llamadas de pánico. Sin improvisaciones.</p>
+      </div>
+      <a href="/airbnb-merida" class="btn-primary">
+        Ver solución para Airbnb →
+      </a>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ───────────────────────────────────────────────────────── -->
+  <section class="section cta-section" id="contacto">
+    <div class="container cta-section__inner">
+      <h2>¿Tienes algo que reparar?</h2>
+      <p>Escríbenos ahora. Cotización inmediata, técnico disponible hoy.</p>
+      <a href={WA} class="btn-wa btn-lg" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Iniciar conversación en WhatsApp
+      </a>
+      <p class="cta-section__sub">merida@scarto.com.mx · +52 999 489 0650</p>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+/* ── HERO ── */
+.hero {
+  position: relative;
+  padding: 80px 0 96px;
+  overflow: hidden;
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--green-50) 0%, #e8f5ed 50%, var(--cream) 100%);
+  z-index: 0;
+}
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(82,183,136,.15) 0%, transparent 70%);
+}
+.hero__inner {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-800);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+.hero__content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: var(--green-900);
+  margin-bottom: 20px;
+}
+.hero__content h1 em {
+  font-style: italic;
+  color: var(--green-700);
+}
+.hero__content p {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 24px;
+}
+.hero__trust {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.hero__trust span { display: flex; align-items: center; gap: 4px; }
+
+/* Hero visual */
+.hero__visual {
+  display: flex; flex-direction: column; gap: 16px;
+  position: relative;
+}
+.hero__card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: center; gap: 16px;
+}
+.hero__card--main {
+  font-size: .95rem;
+}
+.hero__card--main .hero__card-icon {
+  font-size: 2rem;
+  width: 52px; height: 52px;
+  background: var(--green-50);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hero__card--main strong { display: block; color: var(--text); }
+.hero__card--main span { font-size: .82rem; color: var(--muted); }
+.hero__price {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--green-800);
+}
+.hero__card--status {
+  font-size: .88rem;
+  gap: 10px;
+}
+.status-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #25d366;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(37,211,102,.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(37,211,102,.2); }
+  50% { box-shadow: 0 0 0 6px rgba(37,211,102,.1); }
+}
+.hero__card--time {
+  background: var(--green-800);
+  color: #fff;
+  border-color: transparent;
+}
+.time-icon { font-size: 1.5rem; }
+.hero__card--time strong { display: block; font-size: .95rem; }
+.hero__card--time span { font-size: .82rem; opacity: .8; }
+
+/* ── SECTIONS ── */
+.section { padding: 80px 0; }
+.section--alt { background: var(--green-50); }
+.section__header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 56px;
+}
+.section__header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--green-900);
+  margin-bottom: 12px;
+}
+.section__header p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ── PASOS ── */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+}
+.pasos::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: calc(12.5% + 16px); right: calc(12.5% + 16px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green-200), var(--green-200), transparent);
+}
+.paso {
+  text-align: center;
+  position: relative;
+}
+.paso__n {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--green-800);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  position: relative; z-index: 1;
+}
+.paso h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--green-900);
+  margin-bottom: 8px;
+}
+.paso p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+
+/* ── SERVICIOS ── */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.servicio-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: transform .2s, box-shadow .2s;
+}
+.servicio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.servicio-card__top {
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.servicio-icon {
+  font-size: 2rem;
+  width: 52px; height: 52px;
+  background: var(--green-50);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.servicio-card__top h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--green-900);
+  margin-bottom: 4px;
+}
+.servicio-card__top p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+.servicio-ejemplos {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.servicio-ejemplos li {
+  font-size: .83rem;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+.servicio-ejemplos li::before {
+  content: '·';
+  position: absolute; left: 4px;
+  color: var(--green-400);
+  font-weight: 700;
+}
+.servicio-card__footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.desde { font-size: .85rem; color: var(--muted); }
+.desde strong { color: var(--green-800); font-size: .95rem; }
+.btn-sm { font-size: .82rem; padding: 8px 16px; }
+
+/* ── RAZONES ── */
+.razones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.razon {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  transition: border-color .2s;
+}
+.razon:hover { border-color: var(--green-400); }
+.razon__icon { font-size: 1.8rem; display: block; margin-bottom: 14px; }
+.razon h3 { font-size: .95rem; font-weight: 600; color: var(--green-900); margin-bottom: 8px; }
+.razon p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── AIRBNB BANNER ── */
+.airbnb-banner {
+  background: linear-gradient(135deg, var(--green-800), var(--green-700));
+  padding: 56px 0;
+}
+.airbnb-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.airbnb-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  color: #fff;
+  margin-bottom: 10px;
+}
+.airbnb-banner p {
+  color: var(--green-200);
+  font-size: .95rem;
+  max-width: 520px;
+  line-height: 1.6;
+}
+.airbnb-banner .btn-primary {
+  background: #fff;
+  color: var(--green-800);
+  white-space: nowrap;
+}
+.airbnb-banner .btn-primary:hover { background: var(--green-50); }
+
+/* ── CTA FINAL ── */
+.cta-section { background: var(--green-50); text-align: center; }
+.cta-section__inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--green-900);
+}
+.cta-section p { color: var(--muted); font-size: 1rem; }
+.btn-lg { font-size: 1.1rem; padding: 16px 36px; }
+.cta-section__sub { font-size: .82rem; color: var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+  .razones-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero__visual { display: none; }
+  .pasos { grid-template-columns: 1fr 1fr; }
+  .pasos::before { display: none; }
+  .servicios-grid { grid-template-columns: 1fr; }
+  .razones-grid { grid-template-columns: 1fr; }
+  .airbnb-banner__inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 480px) {
+  .pasos { grid-template-columns: 1fr; }
+}
+</style>

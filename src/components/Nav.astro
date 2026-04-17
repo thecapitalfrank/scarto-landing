@@ -1,0 +1,122 @@
+---
+export interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+const WA = 'https://wa.me/529994890650?text=Hola%2C%20me%20interesa%20un%20servicio%20de%20Scarto';
+---
+
+<nav class="nav">
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#1a3c2a"/>
+        <path d="M8 16c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#52b788" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="16" cy="19" r="3" fill="#c9a84c"/>
+        <path d="M13 22l-2 3M19 22l2 3" stroke="#52b788" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="nav__brand">Scarto</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="/#servicios" class="nav__link">Servicios</a>
+      <a href="/#precios" class="nav__link">Precios</a>
+      <a href="/airbnb-merida" class:list={['nav__link', { active: currentPath === '/airbnb-merida' }]}>
+        Para Airbnb
+      </a>
+      <a href="/#contacto" class="nav__link">Contacto</a>
+    </div>
+
+    <a href={WA} class="btn-wa nav__cta" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+      Solicitar servicio
+    </a>
+
+    <button class="nav__hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav__mobile" id="mobileMenu">
+  <a href="/#servicios">Servicios</a>
+  <a href="/#precios">Precios</a>
+  <a href="/airbnb-merida">Para Airbnb</a>
+  <a href="/#contacto">Contacto</a>
+  <a href={WA} class="btn-wa" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.856L.057 23.215a.75.75 0 00.908.932l5.535-1.453A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.697 9.697 0 01-4.946-1.355l-.355-.21-3.676.965.982-3.585-.231-.369A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+    Solicitar servicio
+  </a>
+</div>
+
+<style>
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,248,243,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav__inner {
+  display: flex; align-items: center; gap: 32px;
+  height: 68px;
+}
+.nav__logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--green-800);
+  flex-shrink: 0;
+}
+.nav__links {
+  display: flex; gap: 8px; margin-left: auto;
+}
+.nav__link {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .2s, background .2s;
+}
+.nav__link:hover, .nav__link.active {
+  color: var(--green-800);
+  background: var(--green-50);
+}
+.nav__cta { font-size: .88rem; padding: 10px 20px; }
+.nav__hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer;
+  padding: 4px; margin-left: auto;
+}
+.nav__hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--green-800); border-radius: 2px;
+  transition: all .3s;
+}
+.nav__mobile {
+  display: none; flex-direction: column; gap: 4px;
+  padding: 16px 24px 24px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+}
+.nav__mobile a {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  color: var(--text);
+}
+.nav__mobile a:hover { background: var(--green-50); }
+.nav__mobile .btn-wa { margin-top: 8px; justify-content: center; }
+
+@media (max-width: 768px) {
+  .nav__links, .nav__cta { display: none; }
+  .nav__hamburger { display: flex; }
+  .nav__mobile.open { display: flex; }
+}
+</style>
+
+<script>
+const btn = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+btn?.addEventListener('click', () => menu?.classList.toggle('open'));
+</script>

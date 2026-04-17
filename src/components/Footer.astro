@@ -1,0 +1,123 @@
+---
+const WA = 'https://wa.me/529994890650?text=Hola%2C%20me%20interesa%20un%20servicio%20de%20Scarto';
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="/" class="footer__logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#2d6a4f"/>
+          <path d="M8 16c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#52b788" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="16" cy="19" r="3" fill="#c9a84c"/>
+          <path d="M13 22l-2 3M19 22l2 3" stroke="#52b788" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Scarto
+      </a>
+      <p>Servicios técnicos del hogar<br/>en Mérida, Yucatán.</p>
+      <div class="footer__badges">
+        <span class="badge">ISSA Member</span>
+        <span class="badge">REPSE</span>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Servicios</h4>
+      <a href="/#servicios">Plomería</a>
+      <a href="/#servicios">Electricidad</a>
+      <a href="/#servicios">HVAC / Aire</a>
+      <a href="/#servicios">Handyman</a>
+      <a href="/#servicios">Limpieza Técnica</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Empresa</h4>
+      <a href="/airbnb-merida">Para Airbnb</a>
+      <a href="/#precios">Precios fijos</a>
+      <a href="/#como-funciona">Cómo funciona</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contacto</h4>
+      <a href={WA} target="_blank" rel="noopener">WhatsApp: +52 999 489 0650</a>
+      <a href="mailto:merida@scarto.com.mx">merida@scarto.com.mx</a>
+      <p class="footer__addr">Urban Center IZA Terraza Mérida<br/>Calle 37, 215, Monterreal, 97133</p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© {new Date().getFullYear()} Scarto — Todos los derechos reservados</p>
+      <p>Mérida, Yucatán, México</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+.footer {
+  background: var(--green-900);
+  color: var(--green-200);
+  margin-top: 80px;
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 48px;
+  padding: 64px 24px 48px;
+}
+.footer__logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: #fff;
+  margin-bottom: 12px;
+}
+.footer__brand p {
+  font-size: .9rem;
+  color: var(--green-200);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.footer__badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge {
+  font-size: .75rem; font-weight: 600;
+  padding: 4px 10px;
+  border: 1px solid var(--green-600);
+  border-radius: 50px;
+  color: var(--green-400);
+}
+.footer__col h4 {
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--green-400);
+  margin-bottom: 16px;
+}
+.footer__col a, .footer__addr {
+  display: block;
+  font-size: .88rem;
+  color: var(--green-200);
+  margin-bottom: 8px;
+  transition: color .2s;
+}
+.footer__col a:hover { color: #fff; }
+.footer__addr { font-style: normal; line-height: 1.5; margin-top: 4px; }
+.footer__bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 20px 24px;
+}
+.footer__bottom .container {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.footer__bottom p { font-size: .82rem; color: var(--muted); }
+
+@media (max-width: 768px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .footer__inner { grid-template-columns: 1fr; }
+}
+</style>
